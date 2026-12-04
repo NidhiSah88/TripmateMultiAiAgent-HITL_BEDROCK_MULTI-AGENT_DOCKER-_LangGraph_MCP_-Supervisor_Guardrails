@@ -18,6 +18,7 @@ API_KEY = os.getenv("AVIATIONSTACK_API_KEY")
 # Change this if your default location is not Bangladesh/Dhaka.
 DEFAULT_ORIGIN_IATA = os.getenv("DEFAULT_ORIGIN_IATA", "IN")
 
+# this was setup for local testing not remote 
 BASE_URL = "https://api.aviationstack.com/v1/flights"
 
 AIRPORTS = airportsdata.load("IATA")

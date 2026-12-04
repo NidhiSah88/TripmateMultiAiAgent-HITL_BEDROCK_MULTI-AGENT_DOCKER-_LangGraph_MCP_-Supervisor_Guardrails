@@ -127,7 +127,7 @@ export default function Home() {
 
           <section className="hero-section">
             <div className="hero-badge">
-              ✈️ TripMate AI — Multi-Agent Travel Planner
+              ✈️ TripMate AI — Multi-Agent Travel Planner with Langgraph , MCP
             </div>
 
             <h1>

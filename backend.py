@@ -1,5 +1,4 @@
 import os
-
 import certifi
 
 # Configure SSL certificates
@@ -80,16 +79,19 @@ class TravelState(TypedDict):
 # Flight Agent
 # =========================
 
+
 def flight_agent(state: TravelState):
     query = state["user_query"]
     flight_data = search_flights(query)
 
     return {
-        "flight_results": flight_data, 
-        "messages": [
-            AIMessage(content="Flight search results fetched")
+        "flight_results" : flight_data,
+        "messages" : [
+            AIMessage(
+                content="Flight recommendation generated"
+            )
         ],
-        "llm_calls": state.get("llm_calls", 0) + 1
+        "llm_calls" : state.get("llm_calls", 0) + 1
     }
 
 
@@ -99,6 +101,7 @@ def flight_agent(state: TravelState):
 
 def hotel_agent(state: TravelState):
     query = f"Best hotels for {state['user_query']}"
+    # this was  custom function tavily_search in tavily tools without MCP connection
     hotel_reults = tavily_search(query)
 
     return {
